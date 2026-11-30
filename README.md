@@ -36,7 +36,7 @@ php -d "session.save_path=$sessionPath" -S 127.0.0.1:8000 router.php
 
 Use an absolute path: a relative `session.save_path` can resolve under an endpoint's directory and cause login/CSRF state to disappear. The supplied development router denies hidden test storage; keep private files outside a production web root.
 
-Existing databases need separately reviewed InnoDB/login_attempts changes and must allow the cod payment value. New schemas accept only cod. Do not silently convert historical payment values or import the fresh schema over real data. If cod is already supported, this checkout fix needs no schema migration: retry protection uses the existing unique order_number index. No real database was modified.
+Existing databases need separately reviewed InnoDB/`login_attempts` changes and must allow the `cod` payment value. New schemas accept only `cod`. Do not silently convert historical payment values or import the fresh schema over real data. If `cod` is already supported, this checkout fix needs no schema migration: retry protection uses the existing unique `order_number` index. No real database was modified.
 
 ## Runtime configuration
 
