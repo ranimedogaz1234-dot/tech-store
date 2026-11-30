@@ -4,17 +4,17 @@ Review date: 2026-11-09. Verdict: **NOT READY**. This supersedes the previous RE
 
 ## Publication blocker
 
-php/email.php:115-116 still contains a non-placeholder contact email, telephone number and street address. Their ownership and intended public status have not been established. Actual values are deliberately omitted from this report. Even with mail disabled, publishing source reveals this block.
+`php/email.php:115-116` still contains a non-placeholder contact email, telephone number and street address. Their ownership and intended public status have not been established. Actual values are deliberately omitted from this report. Even with mail disabled, publishing source reveals this block.
 
 Before publication, replace those details with demonstration placeholders or explicitly verify that they are authorized public business information. Then review the exact resulting candidate and rerun its privacy/secret scan. The application source was left unchanged during this review, so this finding remains unresolved.
 
 ## Exact files, history and secrets
 
-The proposed set contains 174 files: 79 text/source/configuration documents and 95 raster assets. COMMIT_FILES.txt matches the current nonignored files exactly. A fresh candidate was copied and SHA256-hashed; application/source content matched the previous reviewed candidate before report updates. Reports are included and re-reviewed after this audit.
+The proposed set contains 174 files: 79 text/source/configuration documents and 95 raster assets. [`COMMIT_FILES.txt`](COMMIT_FILES.txt) matches the current nonignored files exactly. A fresh candidate was copied and SHA256-hashed; application/source content matched the previous reviewed candidate before report updates. Reports are included and re-reviewed after this audit.
 
-Neither a project .git file/directory nor an inherited Git repository exists. Therefore there are no project commits, branches, tags or historical blobs available to scan or include. No history was initialized. A future repository must start inside this project with only the reviewed allowlist, without importing unrelated/old history or forcing ignored files.
+Neither a project `.git` file/directory nor an inherited Git repository exists. Therefore there are no project commits, branches, tags or historical blobs available to scan or include. No history was initialized. A future repository must start inside this project with only the reviewed allowlist, without importing unrelated/old history or forcing ignored files.
 
-Redacted Gitleaks 8.30.1 and supplementary private-key, provider-token, credential-URL, credential-literal, password-hash and private-home-path checks found no exposed credential values in the proposed set. This does not establish whether historical credentials outside this set are active. Actual local credentials, session files, test databases, runtimes/tools, scans and fixtures remain under ignored .test-tools. A previously identified personal screenshot is also ignored and absent from the candidate. .env.example has placeholders only.
+Redacted Gitleaks 8.30.1 and supplementary private-key, provider-token, credential-URL, credential-literal, password-hash and private-home-path checks found no exposed credential values in the proposed set. This does not establish whether historical credentials outside this set are active. Actual local credentials, session files, test databases, runtimes/tools, scans and fixtures remain under ignored `.test-tools`. A previously identified personal screenshot is also ignored and absent from the candidate. [`.env.example`](.env.example) has placeholders only.
 
 Clean schema/catalog SQL seed products, colors, images and specifications; fresh import tests verify that users, orders and contact_messages start empty. No populated customer dump is proposed. No automatic shell execution, downloader, committed executable or GitHub workflow was found in the application publication set. Publishing source does not itself start a server, open a port or grant access to a local database.
 
