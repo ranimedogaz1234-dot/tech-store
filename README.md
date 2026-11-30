@@ -20,11 +20,11 @@ Use patched PHP 8.4.27+ within the 8.4 series, or PHP 8.5.12+ within the 8.5 ser
 
 ## Fresh local setup
 
-1. Create a NEW empty local database and a dedicated database account. Import database.schema.sql, then database.catalog.sql. The catalog seed contains product information only; no user, order or contact-message records are seeded.
-2. Set the TECHSTORE_* variables listed in .env.example in the PHP process environment. The example file is a reference; PHP does not load it automatically. Supply your own local database credentials without committing them.
-3. Start the local server with a writable absolute session directory as shown below, then open http://127.0.0.1:8000/. This server is for local development.
-4. Register an account at signup.html with a unique password of 12–72 bytes. To grant that account administrator access, run `php tools/promote-admin.php your-registered-email` in a terminal using the same database variables. Log out and back in. The command refuses HTTP access and creates no default password.
-5. Use admin-panel.php for products, users and order status. The runtime database account needs CRUD permissions on this project's tables, not server-wide privileges. Use a separate setup account for schema creation.
+1. Create a NEW empty local database and a dedicated database account. Import [`database.schema.sql`](database.schema.sql), then [`database.catalog.sql`](database.catalog.sql). The catalog seed contains product information only; no user, order or contact-message records are seeded.
+2. Set the `TECHSTORE_*` variables listed in [`.env.example`](.env.example) in the PHP process environment. The example file is a reference; PHP does not load it automatically. Supply your own local database credentials without committing them.
+3. Start the local server with a writable absolute session directory as shown below, then open <http://127.0.0.1:8000/>. This server is for local development.
+4. Register an account at `signup.html` with a unique password of 12–72 bytes. To grant that account administrator access, run `php tools/promote-admin.php your-registered-email` in a terminal using the same database variables. Log out and back in. The command refuses HTTP access and creates no default password.
+5. Use `admin-panel.php` for products, users and order status. The runtime database account needs CRUD permissions on this project's tables, not server-wide privileges. Use a separate setup account for schema creation.
 
 PowerShell startup from the project directory:
 
@@ -34,7 +34,7 @@ New-Item -ItemType Directory -Path $sessionPath -Force | Out-Null
 php -d "session.save_path=$sessionPath" -S 127.0.0.1:8000 router.php
 ```
 
-Use an absolute path: a relative session.save_path can resolve under an endpoint's directory and cause login/CSRF state to disappear. The supplied development router denies hidden test storage; keep private files outside a production web root.
+Use an absolute path: a relative `session.save_path` can resolve under an endpoint's directory and cause login/CSRF state to disappear. The supplied development router denies hidden test storage; keep private files outside a production web root.
 
 Existing databases need separately reviewed InnoDB/login_attempts changes and must allow the cod payment value. New schemas accept only cod. Do not silently convert historical payment values or import the fresh schema over real data. If cod is already supported, this checkout fix needs no schema migration: retry protection uses the existing unique order_number index. No real database was modified.
 
