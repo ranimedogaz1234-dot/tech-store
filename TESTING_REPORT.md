@@ -69,6 +69,7 @@ README describes patched PHP/PDO MySQL, a new database, clean schema/catalog imp
 Real-browser rendering, responsive layout, pointer/keyboard interactions, live mail delivery, Apache execution, exhaustive concurrency and a full penetration test remain unverified. DOM tests use an observable navigation hook and actual HTTP responses; they do not prove browser visual behavior. Attempt deduplication lasts 24 hours for the latest 20 attempts in the same session/account; a new attempt is a separate purchase. Mail stays disabled in testing, and checkout only records COD orders without online charging.
 
 No repository was initialized, committed, pushed or uploaded.
+
 ## Final independent publication review — 2026-11-09
 
 A final review on 2026-11-09 found unverified non-placeholder contact data in php/email.php:115-116 (email, telephone and street address). Values are intentionally withheld. Replace them with demonstration placeholders or explicitly establish that they are intended public business details before publication. Application source was left unchanged for this review.
