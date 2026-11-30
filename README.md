@@ -56,7 +56,7 @@ Mail delivery is disabled unless `TECHSTORE_MAIL_ENABLED=1`. A separately config
 
 Add products, enter the delivery fields and select Place Order. Prices, shipping, coupon calculations and stock are validated on the server within a transaction. The cart is cleared only after a successful save response, then the browser opens the canonical Thank You page with the saved order number, products, server total, delivery details and COD. Failures keep the cart and form fields for retry.
 
-Both form and JSON checkout require a CSRF token and a session/account-bound checkoutToken from php/checkout_token.php. Reusing the same attempt returns the saved order through the existing unique order number instead of reserving stock again. Attempts last 24 hours with the latest 20 retained per session; a completely new checkout attempt is a new purchase. Native form success uses HTTP 303 followed by a read-only GET confirmation. Receipt refresh never resubmits checkout or clears a new cart. Logged-in owners/admins and the originating guest session can view the appropriate receipt.
+Both form and JSON checkout require a CSRF token and a session/account-bound `checkoutToken` from [`php/checkout_token.php`](php/checkout_token.php). Reusing the same attempt returns the saved order through the existing unique order number instead of reserving stock again. Attempts last 24 hours with the latest 20 retained per session; a completely new checkout attempt is a new purchase. Native form success uses HTTP 303 followed by a read-only GET confirmation. Receipt refresh never resubmits checkout or clears a new cart. Logged-in owners/admins and the originating guest session can view the appropriate receipt.
 
 ## Security and testing
 
