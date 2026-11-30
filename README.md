@@ -40,9 +40,17 @@ Existing databases need separately reviewed InnoDB/login_attempts changes and mu
 
 ## Runtime configuration
 
-TECHSTORE_DB_HOST, TECHSTORE_DB_NAME, TECHSTORE_DB_USER and TECHSTORE_DB_PASS configure the local database. TECHSTORE_SITE_URL is the base URL used in email links. TECHSTORE_ADMIN_EMAIL and TECHSTORE_MAIL_FROM must be configured before enabling mail. TECHSTORE_ACTION_SECRET must contain at least 32 random bytes for signed action links. Keep these values outside version control.
+| Variable | Purpose |
+| --- | --- |
+| `TECHSTORE_DB_HOST`, `TECHSTORE_DB_NAME`, `TECHSTORE_DB_USER`, `TECHSTORE_DB_PASS` | Local database connection |
+| `TECHSTORE_SITE_URL` | Base URL used in email links |
+| `TECHSTORE_ADMIN_EMAIL`, `TECHSTORE_MAIL_FROM` | Must be configured before enabling mail |
+| `TECHSTORE_ACTION_SECRET` | At least 32 random bytes, for signed action links |
+| `TECHSTORE_MAIL_ENABLED` | Set to `1` to enable mail delivery (disabled otherwise) |
 
-Mail delivery is disabled unless TECHSTORE_MAIL_ENABLED=1. A separately configured mail transport and delivery verification are required. Signed links display a confirmation page; state changes require POST and a CSRF token. Cash on Delivery (COD) is the only checkout method. No bank/card details are requested and no online charge is made. Password recovery directs users to the contact page; there is no automatic password-reset email flow.
+Keep these values outside version control.
+
+Mail delivery is disabled unless `TECHSTORE_MAIL_ENABLED=1`. A separately configured mail transport and delivery verification are required. Signed links display a confirmation page; state changes require POST and a CSRF token. Cash on Delivery (COD) is the only checkout method. No bank/card details are requested and no online charge is made. Password recovery directs users to the contact page; there is no automatic password-reset email flow.
 
 ## Checkout and confirmation
 
