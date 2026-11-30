@@ -42,8 +42,8 @@ Application/schema files changed:
 - js/security.js
 - php/Orders.php
 - php/checkout.php
-- php/process_order.php
 - php/email.php
+- php/process_order.php
 - thankyoupage.php
 
 Application files added:
@@ -53,12 +53,12 @@ Application files added:
 
 Preparation/documentation files updated:
 
-- README.md
-- TESTING_REPORT.md
+- COMMIT_FILES.txt
 - FINAL_REVIEW.md
 - GITHUB_PREPARATION.md
 - PUBLIC_RELEASE_SECURITY_REPORT.md
-- COMMIT_FILES.txt
+- README.md
+- TESTING_REPORT.md
 
 Ignored test scripts added/updated: .test-tools/checkout-db.php, .test-tools/checkout-http.mjs, .test-tools/checkout-dom.cjs, .test-tools/http-tests.mjs, .test-tools/security-http.mjs, .test-tools/dom-tests.cjs, .test-tools/fresh-schema-test.php and .test-tools/checkout-review.cjs. Generated scanner/test results, dependencies, fixture data, inventories and candidate snapshots remain under .test-tools and are excluded. Original archives, inspection copies and other project source folders were not modified.
 
