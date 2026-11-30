@@ -6,7 +6,7 @@ Review date: 2026-11-09. Verdict: **NOT READY**. This supersedes the previous RE
 
 php/email.php:115-116 still contains a non-placeholder contact email, telephone number and street address. Their ownership and intended public status have not been established. Actual values are deliberately omitted from this report. Even with mail disabled, publishing source reveals this block.
 
-Before publication, replace those details with demonstration placeholders or explicitly verify that they are authorized public business information. Then review the exact resulting candidate and rerun its privacy/secret scan. The application source was left unchanged during this review so this finding remains unresolved.
+Before publication, replace those details with demonstration placeholders or explicitly verify that they are authorized public business information. Then review the exact resulting candidate and rerun its privacy/secret scan. The application source was left unchanged during this review, so this finding remains unresolved.
 
 ## Exact files, history and secrets
 
