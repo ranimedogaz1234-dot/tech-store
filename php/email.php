@@ -112,8 +112,8 @@ function sendOrderConfirmationEmail($orderId, $orderNumber, $orderData) {
             
             <div class='footer'>
                 <p>© " . date('Y') . " tech store. All rights reserved.</p>
-                <p>Immeuble COMAR, Av. Habib Bourguiba, Tunis</p>
-                <p>Phone: 72835835 | Email: contact@mysite.com</p>
+                <p>Demo address: 1 Example Street, Tunis (fictional)</p>
+                <p>Phone: +216 00 000 000 (demo) | Email: contact@example.com</p>
             </div>
         </div>
     </body>
