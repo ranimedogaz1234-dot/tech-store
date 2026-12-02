@@ -12,7 +12,7 @@ A PHP and MySQL storefront demo that takes shoppers from product browsing to a C
 
 ## Technology
 
-PHP with PDO, MySQL, HTML, CSS, and JavaScript. Checkout uses database transactions; no external payment API is required.
+PHP 8.4 or 8.5 with PDO, MySQL 8, HTML, CSS, and JavaScript. Checkout uses database transactions; no external payment API is required.
 
 ## Requirements
 
