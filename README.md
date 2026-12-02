@@ -47,13 +47,13 @@ Existing databases need separately reviewed InnoDB/`login_attempts` changes and 
 
 ## Runtime configuration
 
-| Variable | Purpose |
-| --- | --- |
-| `TECHSTORE_DB_HOST`, `TECHSTORE_DB_NAME`, `TECHSTORE_DB_USER`, `TECHSTORE_DB_PASS` | Local database connection |
-| `TECHSTORE_SITE_URL` | Base URL used in email links |
-| `TECHSTORE_ADMIN_EMAIL`, `TECHSTORE_MAIL_FROM` | Must be configured before enabling mail |
-| `TECHSTORE_ACTION_SECRET` | At least 32 random bytes, for signed action links |
-| `TECHSTORE_MAIL_ENABLED` | Set to `1` to enable mail delivery (disabled otherwise) |
+| Variable | Purpose | Placeholder in `.env.example` |
+| --- | --- | --- |
+| `TECHSTORE_DB_HOST`, `TECHSTORE_DB_NAME`, `TECHSTORE_DB_USER`, `TECHSTORE_DB_PASS` | Local database connection | `localhost`, `tech_store`, placeholder user and password |
+| `TECHSTORE_SITE_URL` | Base URL used in email links | `http://localhost/tech_store` |
+| `TECHSTORE_ADMIN_EMAIL`, `TECHSTORE_MAIL_FROM` | Must be configured before enabling mail | `admin@example.com`, `noreply@example.com` |
+| `TECHSTORE_ACTION_SECRET` | At least 32 random bytes, for signed action links | placeholder text, replace it |
+| `TECHSTORE_MAIL_ENABLED` | Set to `1` to enable mail delivery (disabled otherwise) | `0` |
 
 Keep these values outside version control.
 
