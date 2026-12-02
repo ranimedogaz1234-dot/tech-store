@@ -12,7 +12,7 @@ A PHP and MySQL storefront demo that takes shoppers from product browsing to a C
 
 ## Technology
 
-PHP with PDO, MySQL, HTML, CSS, and JavaScript. Checkout uses database transactions; no external payment API is required.
+PHP 8.4 or 8.5 with PDO, MySQL 8, HTML, CSS, and JavaScript. Checkout uses database transactions; no external payment API is required.
 
 ## Requirements
 
@@ -34,19 +34,26 @@ New-Item -ItemType Directory -Path $sessionPath -Force | Out-Null
 php -d "session.save_path=$sessionPath" -S 127.0.0.1:8000 router.php
 ```
 
+macOS or Linux startup from the project directory:
+
+```bash
+mkdir -p .test-tools/sessions
+php -d "session.save_path=$PWD/.test-tools/sessions" -S 127.0.0.1:8000 router.php
+```
+
 Use an absolute path: a relative `session.save_path` can resolve under an endpoint's directory and cause login/CSRF state to disappear. The supplied development router denies hidden test storage; keep private files outside a production web root.
 
 Existing databases need separately reviewed InnoDB/`login_attempts` changes and must allow the `cod` payment value. New schemas accept only `cod`. Do not silently convert historical payment values or import the fresh schema over real data. If `cod` is already supported, this checkout fix needs no schema migration: retry protection uses the existing unique `order_number` index. No real database was modified.
 
 ## Runtime configuration
 
-| Variable | Purpose |
-| --- | --- |
-| `TECHSTORE_DB_HOST`, `TECHSTORE_DB_NAME`, `TECHSTORE_DB_USER`, `TECHSTORE_DB_PASS` | Local database connection |
-| `TECHSTORE_SITE_URL` | Base URL used in email links |
-| `TECHSTORE_ADMIN_EMAIL`, `TECHSTORE_MAIL_FROM` | Must be configured before enabling mail |
-| `TECHSTORE_ACTION_SECRET` | At least 32 random bytes, for signed action links |
-| `TECHSTORE_MAIL_ENABLED` | Set to `1` to enable mail delivery (disabled otherwise) |
+| Variable | Purpose | Placeholder in `.env.example` |
+| --- | --- | --- |
+| `TECHSTORE_DB_HOST`, `TECHSTORE_DB_NAME`, `TECHSTORE_DB_USER`, `TECHSTORE_DB_PASS` | Local database connection | `localhost`, `tech_store`, placeholder user and password |
+| `TECHSTORE_SITE_URL` | Base URL used in email links | `http://localhost/tech_store` |
+| `TECHSTORE_ADMIN_EMAIL`, `TECHSTORE_MAIL_FROM` | Must be configured before enabling mail | `admin@example.com`, `noreply@example.com` |
+| `TECHSTORE_ACTION_SECRET` | At least 32 random bytes, for signed action links | placeholder text, replace it |
+| `TECHSTORE_MAIL_ENABLED` | Set to `1` to enable mail delivery (disabled otherwise) | `0` |
 
 Keep these values outside version control.
 
