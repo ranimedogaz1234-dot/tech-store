@@ -8,7 +8,7 @@ A PHP and MySQL storefront demo that takes shoppers from product browsing to a C
 - Customer registration, sign-in, and order history.
 - Cash on Delivery checkout with server-calculated totals and stock checks.
 - Order confirmation with retry protection and customer-scoped receipt access.
-- Administrator tools for products, users, and order status.
+- Administrator tools for products, users, and order status .
 
 ## Technology
 
