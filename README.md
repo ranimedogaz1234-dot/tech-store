@@ -2,7 +2,7 @@
 
 A PHP and MySQL storefront demo that takes shoppers from product browsing to a Cash on Delivery order confirmation. An administrator workspace supports catalog and order management.
 
-## Features
+## Feature
 
 - Product catalog, product details, and a browser shopping cart.
 - Customer registration, sign-in, and order history.
