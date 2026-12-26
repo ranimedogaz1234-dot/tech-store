@@ -1,3 +1,7 @@
+-- This file is UTF-8. Without this line, a client that defaults to latin1 corrupts
+-- accented text or fails with "Data too long for column".
+SET NAMES utf8mb4;
+
 CREATE TABLE IF NOT EXISTS login_attempts (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   kind VARCHAR(10) NOT NULL,

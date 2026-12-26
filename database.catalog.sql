@@ -1,3 +1,7 @@
+-- This file is UTF-8. Without this line, a client that defaults to latin1 corrupts
+-- accented text or fails with "Data too long for column".
+SET NAMES utf8mb4;
+
 INSERT INTO `products` (`id`, `name`, `slug`, `description`, `price`, `old_price`, `category`, `subcategory`, `brand`, `sku`, `stock`, `image`, `badge`, `bestseller`, `featured`, `created_at`, `updated_at`) VALUES
 (1, 'Casque Micro Gaming Spirit of Gamer PRO-H6 WHITE /', 'casque-spirit-gamer-pro-h6-white', 'Casque Micro Gaming avec rétro-éclairage RGB', 70.00, NULL, 'peripherals', 'headset', 'Spirit Of Gamer', 'SOG-H6-WHT', 50, 'img/casb.png', NULL, 1, 0, '2025-12-04 20:15:38', '2025-12-04 20:15:38'),
 (2, 'Casque Micro Gaming Spirit of Gamer PRO-H6 DARK / ', 'casque-spirit-gamer-pro-h6-dark', 'Casque Gaming avec RGB', 70.00, NULL, 'peripherals', 'headset', 'Spirit Of Gamer', 'SOG-PRO-H6', 50, 'img/casque-dark.png', NULL, 1, 0, '2025-12-04 20:15:38', '2025-12-04 20:15:38'),
